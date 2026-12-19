@@ -932,3 +932,28 @@ breaking changes for a 0.x package. Everything here is additive: the new kwargs 
 old layout (there is a test asserting `_ringSlots(n, nothing, nothing) == _ringSlots(n)`), and
 `_ringSlots` moved between two unexported internals, so no public surface changed. Matches how
 0.3.1 shipped `colorbar_ticklabelspace`.
+
+## Session: extension tests, and CI on the current Julia (2026-12-19)
+
+### Extension tests in the suite
+The earlier rule kept every heavy dependency out of the test target, so none of the six extensions
+(~1,400 lines, including the `tableau` that PhysiCellDashboard builds on) ran under `Pkg.test()`.
+That rule is reversed for the test target only; the core still takes no heavy dependency.
+`CairoMakie`, `PhysiCellOutput`, `Rsvg`, `Cairo` and `FFMPEG` are now `[extras]` in the test target,
+and `test/extensions.jl` runs after the core suite — last, because the core suite asserts the errors
+a user sees *without* the extensions, and loading the trigger packages activates them for the rest
+of the session.
+
+The data is a trimmed copy of PhysiCellOutput's test fixture (`test/fixtures/physicell/output`, the
+`.xml`/`.mat` files only, ~86 KB). The snapshot SVGs and `legend.svg` the SVG verbs read are
+generated from that data at test time, so cell ids, types and dead flags in the SVGs agree with the
+cells table — the `color=` and `include_dead` paths depend on that join. The generated legend lists
+a second, cell-less type (`other`) so the configured-but-absent cases are exercised.
+
+PhysiCellModelManager is not a test dependency: both PCMM-gated extensions are id → output-folder
+adapters over the PhysiCellOutput ones and need an initialized PCMM project to call. The docs build
+loads all six, which catches an extension that no longer loads against a new PCMM.
+
+### CI matrix
+`'1.10', 'lts', 'pre'` tested the LTS twice and never the current release; now `'lts', '1', 'pre'`,
+matching the other lab packages.

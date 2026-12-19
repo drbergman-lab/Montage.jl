@@ -132,6 +132,7 @@ and [progress.md](progress.md) the session journal.
 - [x] One `using` line for PhysiCell — `[compat] PhysiCellModelManager = "0.4, 0.5, 0.6"`. PCMM 0.4 took PhysiCellOutput as a dependency, so loading PCMM loads PhysiCellOutput too and both PhysiCell extensions activate without the user naming it; verified on PCMM 0.4.0 and 0.5.1
 - [x] Documentation site — Documenter manual with a reader-selectable detail tier (Code/Brief/Full/Dev/Journal), a PhysiCell page covering both front doors, all six extensions, an API reference that renders the extension docstrings too, `dev/architecture.md`, and a journal generated from the pages' dated design notes. Quick-start figures are composed at build time, so an API break fails the docs build
 - [x] Core test suite — SVG-backend verbs (montage, storyboard) + movie spec + legend placement on hand-written SVGs; no heavy deps
+- [x] Extension tests — `test/extensions.jl`, run after the core suite: the CairoMakie, PhysiCellOutput, CairoMakie+PhysiCellOutput and movie extensions, on a trimmed copy of PhysiCellOutput's fixture (`test/fixtures/physicell`). The two PhysiCellModelManager-gated adapters are left to the docs build, which loads all six
 
 ### Planned
 

@@ -18,7 +18,7 @@ Always run Julia with a project flag; never edit `Manifest.toml` or add a depend
 
 ```bash
 julia --project=. -e 'using Pkg; Pkg.test()'        # the test suite
-julia --project=. test/runtests.jl                  # same suite, directly (faster to iterate)
+julia --project=. test/runtests.jl                  # same suite, directly — needs the test deps (CairoMakie, PhysiCellOutput, Rsvg, Cairo, FFMPEG) loadable, e.g. via TestEnv
 julia --project=docs -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'   # once
 julia --project=docs docs/make.jl                   # build the docs into docs/build
 julia --project=docs -e 'include("docs/journal.jl")'  # regenerate docs/src/dev/journal.md alone
