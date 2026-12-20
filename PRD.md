@@ -189,7 +189,7 @@ Row order follows the config's own cell-type order.
   - **SVG-frame path (default, Option A):** for each timepoint, compose the montage SVG of that timepoint's frames via the core `_svgMontage`, rasterize (Rsvg + Cairo), and encode the PNG sequence with FFMPEG. Preserves exact PhysiCell styling; reuses the SVG backend; no CairoMakie. Lives in `ext/MontageMovieExt.jl` (weakdeps `Rsvg`, `Cairo`, `FFMPEG`). **This is the path used for the montage-of-movies feature.**
   - **CairoMakie path:** `Makie.record` for `tableau` movies (data-driven; scene animated over a snapshot sequence). Implemented in `MontageCairoMakiePCMMExt`.
 - **`MontageSpec`** (core type): a grid of frame-sequence panels + a common frame count + layout params. `montage` builds it internally (and returns it when `output=nothing`); `_svgFrame(spec, t)` renders one timepoint's montage SVG.
-- **Frame alignment across sims:** by **frame index**, truncated to the shortest sequence, with a warning when lengths differ. Time-based alignment (nearest snapshot on a common time grid) is a **planned follow-up** — see the to-do in progress.md.
+- **Frame alignment across sims:** by **frame index**, truncated to the shortest sequence, with a warning when lengths differ. Time-based alignment (nearest snapshot on a common time grid) is a **planned follow-up**.
 
 **Acceptance criteria:**
 - `record(montage(frame_panels), "out.mp4")` writes a playable video with `nframes` frames at the requested framerate, each frame the montage of that timepoint.

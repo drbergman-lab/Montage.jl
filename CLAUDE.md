@@ -9,11 +9,10 @@ Assistant professor working on computational modeling of cancer-immune interacti
 |----------|---------|
 | [README.md](README.md) | Project overview + **Implementation Status** (what is built, what remains) |
 | [PRD.md](PRD.md) | Behavioral specification for every feature — acceptance criteria and edge cases |
-| [progress.md](progress.md) | Session journal: decisions made, approaches rejected, open questions |
 | [AGENTS.md](AGENTS.md) | Exact commands, invariants and sharp edges — the operational half of this file |
 | [docs/src/dev/architecture.md](docs/src/dev/architecture.md) | Module map, the data flow through one call, and where to make a change |
 
-Start any feature session by reading the relevant PRD entry and the Implementation Status section of `README.md`. (The package was seeded from an original design brief, `HANDOFF.md`, now removed — PRD.md/progress.md are the living record.)
+Start any feature session by reading the relevant PRD entry and the Implementation Status section of `README.md`. (The package was seeded from an original design brief, `HANDOFF.md`, now removed — PRD.md is the living record.)
 
 ## Project Overview
 Montage.jl composes PhysiCell visualizations into intentionally-structured composite figures — and into **movies**. It provides three composition verbs:
@@ -24,7 +23,7 @@ Montage.jl composes PhysiCell visualizations into intentionally-structured compo
 
 Static vs. animated is a mostly **orthogonal axis**: `montage` and `tableau` each render a still figure or a movie, while `storyboard` is deliberately static (it is the filmstrip). The two movie paths differ — `montage` rasterizes stitched SVG frames and encodes them with FFMPEG (`record`), whereas `tableau` uses `Makie.record`. Movies are a first-class, headline feature.
 
-**Status: implemented.** `montage` and `tableau` render both stills and movies; `storyboard` is static by design. See [README.md](README.md) Implementation Status for what exists, [PRD.md](PRD.md) for the behavioral spec, and [progress.md](progress.md) for the design rationale (including approaches tried and rejected).
+**Status: implemented.** `montage` and `tableau` render both stills and movies; `storyboard` is static by design. See [README.md](README.md) Implementation Status for what exists and [PRD.md](PRD.md) for the behavioral spec.
 
 ## Fixed Constraints (decided — do not relitigate)
 1. **Package name is `Montage.jl`; module is `Montage`.** The eponymous `montage` function inside module `Montage` is intentional.
@@ -73,10 +72,10 @@ Consistent with ModelManager.jl / the PhysiCell ecosystem:
 
 ## Required Workflow for Any Change
 1. Produce a **design brief** in the assistant response **before any code changes**; wait for human approval.
-2. On approval: update [PRD.md](PRD.md) with the new/changed feature, and open a new [progress.md](progress.md) entry to log the design process, decisions, and open questions.
+2. On approval: update [PRD.md](PRD.md) with the new/changed feature.
 3. Create the feature branch (`git branch feature/<desc>`; pre-authorized) and implement there.
 4. Update the [README.md](README.md) Implementation Status when a feature is complete.
-5. Trim PRD.md and progress.md to reflect the final implementation.
+5. Trim PRD.md to reflect the final implementation.
 6. When done, present the diff for review; once the user has reviewed it, write the commit message and commit (see **Git Workflow** for the full procedure). Merge to `main` only on explicit request.
 
 **Design brief template:**

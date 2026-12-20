@@ -8,8 +8,7 @@ and has no heavy dependency; movies, `tableau` and PhysiCell support arrive thro
 extensions in [`ext/`](ext).
 
 Start with [`docs/src/dev/architecture.md`](docs/src/dev/architecture.md) — module map, the data
-flow through one call, and the invariants. [`PRD.md`](PRD.md) is the behavioral spec,
-[`progress.md`](progress.md) the session journal, and [`CLAUDE.md`](CLAUDE.md) the working
+flow through one call, and the invariants. [`PRD.md`](PRD.md) is the behavioral spec, and [`CLAUDE.md`](CLAUDE.md) the working
 agreement for this repo (git workflow, review gates, what not to relitigate).
 
 ## Commands

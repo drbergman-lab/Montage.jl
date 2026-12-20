@@ -102,12 +102,11 @@ Dev, Journal — so the same page serves a reader who wants only the call and on
 reasoning, the extension contracts, or the dated design notes.
 
 For contributors: [`docs/src/dev/architecture.md`](docs/src/dev/architecture.md) is the module map
-and data flow, [AGENTS.md](AGENTS.md) has the exact commands, [PRD.md](PRD.md) the behavioral spec,
-and [progress.md](progress.md) the session journal.
+and data flow, [AGENTS.md](AGENTS.md) has the exact commands, and [PRD.md](PRD.md) the behavioral spec.
 
 ## Implementation Status
 
-> For Claude Code sessions: this section is the authoritative record of what has been built. Update it as features are completed. See [PRD.md](PRD.md) for behavioral specifications and [progress.md](progress.md) for decision rationale.
+> For Claude Code sessions: this section is the authoritative record of what has been built. Update it as features are completed. See [PRD.md](PRD.md) for behavioral specifications.
 
 ### Completed
 
