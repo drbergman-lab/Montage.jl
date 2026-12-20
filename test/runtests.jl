@@ -511,3 +511,7 @@ end
     end
 
 end
+
+# The package extensions, last: loading their trigger packages activates them, and the core
+# suite above checks the errors shown when they are absent.
+include("extensions.jl")
